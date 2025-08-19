@@ -1,0 +1,1 @@
+# small_individual_projects_java
