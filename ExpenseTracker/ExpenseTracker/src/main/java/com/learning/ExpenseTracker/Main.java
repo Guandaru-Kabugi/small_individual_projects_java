@@ -1,0 +1,23 @@
+package com.learning.ExpenseTracker;
+
+import com.learning.ExpenseTracker.model.Expense;
+import com.learning.ExpenseTracker.utils.ExpenseDataLoader;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.util.List;
+
+@SpringBootApplication
+public class Main implements CommandLineRunner {
+
+	public static void main(String[] args) {
+		SpringApplication.run(Main.class, args);
+	}
+
+	@Override
+	public void run(String... args) throws Exception {
+		List<Expense> expenseList = ExpenseDataLoader.getExpenseList();
+		expenseList.forEach(System.out::println); //prints out each item
+	}
+}
